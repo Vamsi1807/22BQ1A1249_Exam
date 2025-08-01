@@ -1,8 +1,12 @@
 package com.project.loggingmiddleware;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Log {
     private String stack;
-    private String package1;
+
+    @JsonProperty("package")
+    private String packageName; // renamed from package1 to be more clear
     private String level;
     private String message;
 
@@ -14,12 +18,12 @@ public class Log {
         this.stack = stack;
     }
 
-    public String getPackage1() {
-        return package1;
+    public String getPackageName() {  // renamed getter
+        return packageName;
     }
 
-    public void setPackage1(String _package) {
-        this.package1 = _package;
+    public void setPackageName(String packageName) {  // renamed setter
+        this.packageName = packageName;
     }
 
     public String getLevel() {
